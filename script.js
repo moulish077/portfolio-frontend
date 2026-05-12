@@ -1,34 +1,34 @@
-// Initialize AOS
+// Initialize Scroll Animations
 AOS.init({ duration: 1000 });
 
 // Contact Form Handling
 const contactForm = document.getElementById('contactForm');
-const responseMsg = document.getElementById('responseMsg');
 
 contactForm.addEventListener('submit', async (e) => {
     e.preventDefault();
+    const responseMsg = document.getElementById('responseMsg');
     
-    const formData = {
+    const data = {
         name: document.getElementById('name').value,
         email: document.getElementById('email').value,
         message: document.getElementById('message').value
     };
 
     try {
-        // Change URL to your Render backend URL after deployment
-        const res = await fetch('https://portfolio-backend-uu5a.onrender.com', {
+        // Change 'http://localhost:5000' to your Render URL after deployment
+        const response = await fetch('https://portfolio-backend-uu5a.onrender.com', {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(formData)
+            body: JSON.stringify(data)
         });
 
-        if (res.ok) {
-            responseMsg.innerText = "Message sent successfully!";
-            responseMsg.style.color = "#4ADE80";
+        if(response.ok) {
+            responseMsg.innerHTML = "Message Sent Successfully!";
+            responseMsg.style.color = "#22C55E";
             contactForm.reset();
         }
     } catch (err) {
-        responseMsg.innerText = "Error connecting to server.";
-        responseMsg.style.color = "#F87171";
+        responseMsg.innerHTML = "Error sending message.";
+        responseMsg.style.color = "#FF4B4B";
     }
 });
